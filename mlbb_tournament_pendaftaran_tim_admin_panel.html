@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>MLBB Tournament — Pendaftaran Tim</title>
+  <style>
+    :root{
+      --bg:#0b1220;--panel:#121e31;--panel2:#1a2940;--gold:#ffc857;--orange:#ff7a30;
+      --text:#f6f7fb;--muted:#aab6c8;--line:#2b3a52;--green:#22c55e;--red:#ef4444;--blue:#38bdf8
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:radial-gradient(ellipse at top,#1d3450 0,#0b1220 55%);
+      color:var(--text);
+      min-height:100vh
+    }
+    .hidden{display:none!important}
+    .wrap{width:min(100% - 28px,780px);margin:auto;padding:24px 0 48px}
+    .admin-wrap{width:min(100% - 24px,1040px);margin:auto;padding:20px 0 56px}
+
+    /* Public Header & Hero */
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+    .brand{
+      font-weight:900;letter-spacing:.08em;font-size:13px;color:var(--gold);
+      user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;padding:6px 4px
+    }
+    .pill{border:1px solid #3a536d;border-radius:999px;padding:7px 12px;font-size:12px;color:#c8f7d5;background:#173328;font-weight:700}
+    .pill.closed{color:#fecaca;background:#3b161b;border-color:#7f2932}
+    .hero{
+      position:relative;overflow:hidden;border:1px solid #34445d;border-radius:24px;
+      padding:28px 22px;background:linear-gradient(135deg,#1c3049,#111b2d 70%);box-shadow:0 18px 50px #0005
+    }
+    .hero:after{
+      content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+      right:-60px;top:-60px;background:linear-gradient(135deg,#ffca57aa,#ff743055);filter:blur(2px);pointer-events:none
+    }
+    .eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:11px}
+    h1{font-size:clamp(34px,9vw,56px);line-height:1;margin:12px 0 10px;letter-spacing:-.04em}
+    .hero p{color:#c4cfdd;line-height:1.6;max-width:490px;margin:0}
+    .hero .cta{
+      display:inline-block;margin-top:20px;background:linear-gradient(90deg,var(--gold),#ff9d42);
+      color:#1b2431;text-decoration:none;font-weight:900;padding:13px 18px;border-radius:12px
+    }
+
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 24px}
+    .stat{background:#111c2d;border:1px solid var(--line);border-radius:16px;padding:15px 12px}
+    .stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px;letter-spacing:.04em}
+    .stat strong{font-size:15px;line-height:1.35;display:block}
+
+    section,.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:21px;margin-top:14px}
+    h2{font-size:20px;margin:0 0 15px}
+    h3{font-size:16px;margin:0 0 12px}
+    .steps{display:grid;gap:12px}
+    .step{display:flex;gap:12px;align-items:flex-start;color:#dce4ef;line-height:1.5}
+    .num{flex:0 0 28px;height:28px;border-radius:9px;background:#293d58;color:var(--gold);display:grid;place-items:center;font-weight:900}
+
+    label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#dce4ef}
+    input,select,textarea{
+      width:100%;background:#0c1524;color:white;border:1px solid #354660;
+      border-radius:11px;padding:12px;font:inherit;outline:none
+    }
+    textarea{min-height:96px;resize:vertical;line-height:1.5}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffc85722}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+    .hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+
+    .btn{
+      width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:18px;
+      background:linear-gradient(90deg,var(--gold),#ff9742);color:#172131;
+      font-weight:900;font-size:14px;cursor:pointer;text-align:center;text-decoration:none;display:inline-block
+    }
+    .btn:active{transform:scale(.99)}
+    .btn-sm{
+      width:auto;margin-top:0;padding:8px 12px;font-size:12px;border-radius:9px;
+      border:1px solid #3a506e;background:#1a2940;color:#f6f7fb;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block
+    }
+    .btn-sm.gold{background:linear-gradient(90deg,var(--gold),#ff9742);color:#172131;border:0;font-weight:900}
+    .btn-sm.green{background:#153827;border-color:#266345;color:#86efac}
+    .btn-sm.red{background:#3a161c;border-color:#782834;color:#fca5a5}
+    .btn-sm.blue{background:#14324a;border-color:#265b85;color:#7dd3fc}
+
+    .rules{color:#c6d0df;line-height:1.75;padding-left:19px;margin:0}
+    footer{text-align:center;color:#8291a7;font-size:12px;padding:24px 8px 0}
+
+    .success-box{
+      margin-top:16px;padding:16px;border-radius:14px;background:#122c24;border:1px solid #276749;color:#d1fae5
+    }
+
+    /* Public & Admin Match Card */
+    .match-card{
+      background:#0e1726;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px
+    }
+    .match-meta{
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;
+      font-size:11px;color:var(--muted);margin-bottom:10px
+    }
+    .stage-pill{
+      background:#1d2e47;color:var(--gold);padding:3px 9px;border-radius:999px;font-weight:800;letter-spacing:.04em
+    }
+    .vs-row{
+      display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center
+    }
+    .team-box{
+      background:#132036;border:1px solid #273750;border-radius:11px;padding:10px 8px;font-weight:800;font-size:14px
+    }
+    .team-box.winner{
+      border-color:var(--gold);background:rgba(255,200,87,.14);color:var(--gold)
+    }
+    .score-pill{
+      font-weight:900;font-size:16px;padding:6px 12px;border-radius:10px;background:#1a2940;color:#fff;white-space:nowrap
+    }
+
+    /* Admin Modal & Dashboard */
+    .modal-backdrop{
+      position:fixed;inset:0;background:rgba(5,10,18,.84);backdrop-filter:blur(5px);
+      display:grid;place-items:center;padding:16px;z-index:999
+    }
+    .modal-box{
+      width:min(100%,420px);background:var(--panel);border:1px solid #3c506e;
+      border-radius:22px;padding:24px;box-shadow:0 24px 60px #0009
+    }
+
+    .admin-topbar{
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+      background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px
+    }
+    .admin-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+    .tab-btn{
+      padding:12px 10px;border-radius:12px;border:1px solid var(--line);background:#101a2b;
+      color:var(--muted);font-weight:800;font-size:13px;cursor:pointer;text-align:center
+    }
+    .tab-btn.active{background:linear-gradient(90deg,var(--gold),#ff9742);color:#172131;border-color:transparent}
+
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+    .kpi{background:#0f1929;border:1px solid var(--line);border-radius:14px;padding:12px}
+    .kpi span{display:block;font-size:11px;color:var(--muted)}
+    .kpi strong{font-size:20px;display:block;margin-top:4px}
+
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .toolbar input{flex:1 1 200px}
+    .toolbar select{flex:0 0 150px}
+
+    .squad-item{
+      background:#0e1726;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px
+    }
+    .squad-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .badge{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800}
+    .badge.Lunas{background:#143824;color:#86efac;border:1px solid #256440}
+    .badge.Pending{background:#3d2e12;color:#fde047;border:1px solid #75581d}
+    .badge.DQ{background:#3d161b;color:#fca5a5;border:1px solid #782732}
+    .roster{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px;font-size:12px;color:#cbd5e1;margin:8px 0 12px}
+    .squad-btns{display:flex;flex-wrap:wrap;gap:6px}
+
+    .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+    table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+    th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #223046}
+    th{background:#0e1726;color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+
+    /* Podium 1-4 */
+    .podium-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+    .podium-card{
+      background:linear-gradient(145deg,#16243b,#0e1726);border:1px solid var(--line);
+      border-radius:16px;padding:16px;position:relative
+    }
+    .podium-card.p1{border-color:#ffc857}
+    .podium-card.p2{border-color:#94a3b8}
+    .podium-card.p3{border-color:#fb923c}
+    .podium-card.p4{border-color:#38bdf8}
+    .prize-tag{font-size:18px;font-weight:900;color:var(--gold);margin-top:6px}
+
+    .toast{
+      position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+      background:#172338;border:1px solid var(--gold);color:#fff;padding:10px 16px;
+      border-radius:999px;font-size:13px;font-weight:700;z-index:1200;box-shadow:0 10px 30px #0008
+    }
+
+    @media(max-width:640px){
+      .wrap{width:min(100% - 20px,780px);padding-top:16px}
+      .hero{padding:24px 18px}
+      .stats{gap:7px}
+      .stat{padding:12px 9px}
+      .stat strong{font-size:13px}
+      .grid,.roster,.podium-grid{grid-template-columns:1fr}
+      .tabs,.kpi-grid{grid-template-columns:repeat(2,1fr)}
+      .vs-row{grid-template-columns:1fr;gap:6px}
+      section,.card{padding:18px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HALAMAN PUBLIK PLAYER ================= -->
+  <main id="playerView" class="wrap">
+    <header>
+      <div id="brandTrigger" class="brand">⚔️ MLBB COMMUNITY</div>
+      <div id="statusPill" class="pill">● PENDAFTARAN TERBUKA</div>
+    </header>
+
+    <div class="hero">
+      <div class="eyebrow">Turnamen Mobile Legends: Bang Bang</div>
+      <h1 id="heroTitle">MLBB<br>TOURNAMENT</h1>
+      <p id="heroSub">Kumpulkan 5 roster terbaikmu di Land of Dawn, kuasai Draft Pick, dan rebut gelar juara. Daftarkan tim kamu sekarang!</p>
+      <a class="cta" href="#daftar">DAFTAR SEKARANG ↘</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><small>MODE</small><strong id="statMode">5v5 Draft Pick · 5 Pemain (+1 Cadangan)</strong></div>
+      <div class="stat"><small>TOTAL HADIAH</small><strong id="statPrize">Rp80.000</strong></div>
+      <div class="stat"><small>BIAYA DAFTAR</small><strong id="statFee">Berbayar</strong></div>
+    </div>
+
+    <section>
+      <h2>📋 Cara Pendaftaran</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><span>Isi data tim, kapten, 5 pemain inti, dan 1 cadangan (opsional) pada formulir di bawah.</span></div>
+        <div class="step"><span class="num">2</span><span>Tekan tombol <b>Kirim Pendaftaran via WhatsApp</b> untuk mencatat tim ke sistem turnamen.</span></div>
+        <div class="step"><span class="num">3</span><span>Pesan WhatsApp ke panitia akan terbuka. Kirim pesan dan selesaikan konfirmasi biaya pendaftaran.</span></div>
+      </div>
+    </section>
+
+    <section id="daftar">
+      <h2>🏆 Formulir Pendaftaran Tim</h2>
+      <div id="closedNotice" class="success-box hidden" style="background:#3a161b;border-color:#782834;color:#fecaca">
+        Pendaftaran tim saat ini sedang <b>DITUTUP</b> oleh panitia. Hubungi admin jika ada pertanyaan.
+      </div>
+      <form id="regForm">
+        <label for="team">Nama Tim *</label>
+        <input id="team" required maxlength="40" placeholder="Contoh: Mythic Glory Esports">
+        <div class="grid">
+          <div>
+            <label for="captain">Nama Kapten *</label>
+            <input id="captain" required maxlength="40" placeholder="Nama kapten tim">
+          </div>
+          <div>
+            <label for="wa">Nomor WhatsApp Kapten *</label>
+            <input id="wa" required inputmode="tel" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+        <label for="p1">Pemain 1 (Kapten) — Nickname &amp; ID (Server) *</label>
+        <input id="p1" required placeholder="Contoh: Lemon · 12345678 (2104)">
+        <label for="p2">Pemain 2 — Nickname &amp; ID (Server) *</label>
+        <input id="p2" required placeholder="Nickname dan ID (Server) MLBB">
+        <label for="p3">Pemain 3 — Nickname &amp; ID (Server) *</label>
+        <input id="p3" required placeholder="Nickname dan ID (Server) MLBB">
+        <label for="p4">Pemain 4 — Nickname &amp; ID (Server) *</label>
+        <input id="p4" required placeholder="Nickname dan ID (Server) MLBB">
+        <label for="p5">Pemain 5 — Nickname &amp; ID (Server) *</label>
+        <input id="p5" required placeholder="Nickname dan ID (Server) MLBB">
+        <label for="p6">Pemain 6 (Cadangan / Opsional) — Nickname &amp; ID (Server)</label>
+        <input id="p6" placeholder="Kosongkan jika tidak ada cadangan">
+
+        <button type="submit" class="btn">KIRIM PENDAFTARAN VIA WHATSAPP</button>
+        <p class="hint">Dengan menekan tombol, data roster di atas otomatis tersimpan dengan status Pending dan disusun menjadi pesan WhatsApp ke admin. Pastikan ID &amp; Server sudah benar.</p>
+      </form>
+
+      <div id="regSuccess" class="success-box hidden">
+        <strong>✅ Data Tim Berhasil Tersimpan!</strong>
+        <p style="margin:6px 0 10px;font-size:13px">Jika WhatsApp tidak terbuka otomatis, tekan tombol salin di bawah lalu kirim manual ke admin.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" id="copyWaMsgBtn" class="btn-sm gold">Salin Pesan Pendaftaran</button>
+          <a id="reopenWaBtn" target="_blank" rel="noopener" class="btn-sm green">Buka WhatsApp Lagi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Jadwal & Hasil Pertandingan Publik (Otomatis muncul jika admin sudah membuat match) -->
+    <section id="publicMatchesSection" class="hidden">
+      <h2>⚔️ Jadwal &amp; Hasil Pertandingan</h2>
+      <div id="publicMatchesList"></div>
+    </section>
+
+    <section>
+      <h2>📌 Informasi &amp; Peraturan Turnamen</h2>
+      <ul id="rulesList" class="rules"></ul>
+    </section>
+
+    <footer>MLBB Tournament · Main sportif, respect semua pemain. <br>Website pendaftaran komunitas Mobile Legends: Bang Bang.</footer>
+  </main>
+
+  <!-- ================= GERBANG KEAMANAN ADMIN ================= -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="eyebrow" style="margin-bottom:6px">PANEL PANITIA MLBB</div>
+      <h2 id="authTitle" style="margin-bottom:8px">Masuk Admin</h2>
+      <p id="authDesc" class="hint" style="margin-top:0;margin-bottom:14px"></p>
+
+      <form id="authForm">
+        <label for="adminPassInput">Password Admin *</label>
+        <input id="adminPassInput" type="password" required minlength="6" placeholder="Minimal 6 karakter">
+
+        <div id="confirmPassGroup" class="hidden">
+          <label for="adminPassConfirm">Ulangi Password Admin *</label>
+          <input id="adminPassConfirm" type="password" minlength="6" placeholder="Ketik ulang password">
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="btn">BUKA DASHBOARD</button>
+        <button type="button" id="closeAuthBtn" class="btn-sm" style="width:100%;margin-top:10px;text-align:center">Kembali ke Halaman Player</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD ADMIN ================= -->
+  <div id="adminView" class="admin-wrap hidden">
+    <div class="admin-topbar">
+      <div>
+        <div class="eyebrow">ADMIN CONTROL PANEL</div>
+        <strong style="font-size:17px">Pengelola Turnamen MLBB</strong>
+      </div>
+      <div class="admin-actions">
+        <button type="button" class="btn-sm blue" onclick="copyShareLink(false)">Salin Link Player</button>
+        <button type="button" class="btn-sm gold" onclick="copyShareLink(true)">Salin Link Admin (?admin)</button>
+        <button type="button" class="btn-sm" onclick="switchToPlayer()">Lihat Web Player</button>
+        <button type="button" class="btn-sm red" onclick="logoutAdmin()">Keluar</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="teams">👥 Tim</button>
+      <button type="button" class="tab-btn" data-tab="matches">⚔️ Match &amp; Bagan</button>
+      <button type="button" class="tab-btn" data-tab="winners">🏆 Juara 1–4</button>
+      <button type="button" class="tab-btn" data-tab="settings">⚙️ Pengaturan</button>
+    </div>
+
+    <!-- TAB 1: TIM -->
+    <div id="tab-teams" class="tab-panel">
+      <div class="kpi-grid" id="teamKpis"></div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+          <h2 style="margin:0">Daftar Tim Terdaftar</h2>
+          <button type="button" class="btn-sm gold" onclick="openTeamForm()">+ Tambah Tim Manual</button>
+        </div>
+
+        <!-- Form Tambah / Edit Tim -->
+        <div id="teamEditorBox" class="hidden" style="background:#0c1524;border:1px solid #354660;border-radius:16px;padding:16px;margin-bottom:16px">
+          <h3 id="teamEditorTitle">Tambah Tim Manual</h3>
+          <form id="adminTeamForm">
+            <input type="hidden" id="editTeamId">
+            <div class="grid">
+              <div>
+                <label>Nama Tim *</label>
+                <input id="edTeam" required maxlength="40">
+              </div>
+              <div>
+                <label>Status Pembayaran</label>
+                <select id="edStatus">
+                  <option value="Lunas">Lunas (Siap Main)</option>
+                  <option value="Pending">Pending</option>
+                  <option value="DQ">DQ (Diskualifikasi)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid">
+              <div>
+                <label>Nama Kapten *</label>
+                <input id="edCaptain" required maxlength="40">
+              </div>
+              <div>
+                <label>WhatsApp Kapten *</label>
+                <input id="edWa" required>
+              </div>
+            </div>
+            <div class="grid">
+              <div><label>Pemain 1 (Kapten) *</label><input id="edP1" required></div>
+              <div><label>Pemain 2 *</label><input id="edP2" required></div>
+              <div><label>Pemain 3 *</label><input id="edP3" required></div>
+              <div><label>Pemain 4 *</label><input id="edP4" required></div>
+              <div><label>Pemain 5 *</label><input id="edP5" required></div>
+              <div><label>Pemain 6 (Cadangan / Opsional)</label><input id="edP6"></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:14px">
+              <button type="submit" class="btn-sm gold">Simpan Tim</button>
+              <button type="button" class="btn-sm" onclick="closeTeamForm()">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchTeam" placeholder="Cari nama tim, kapten, atau nickname/ID..." oninput="renderTeamList()">
+          <select id="filterStatus" onchange="renderTeamList()">
+            <option value="ALL">Semua Status</option>
+            <option value="Lunas">Lunas</option>
+            <option value="Pending">Pending</option>
+            <option value="DQ">DQ</option>
+          </select>
+        </div>
+
+        <div id="teamListContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MATCH & BAGAN -->
+    <div id="tab-matches" class="tab-panel hidden">
+      <div class="card">
+        <h2 id="matchFormTitle">⚔️ Tambah Jadwal Pertandingan 1v1</h2>
+        <p class="hint" style="margin-top:0">Hanya tim berstatus <b>Lunas</b> yang dapat dipilih ke dalam bagan pertandingan.</p>
+
+        <form id="matchForm">
+          <input type="hidden" id="editMatchId">
+          <div class="grid">
+            <div>
+              <label>Babak Pertandingan</label>
+              <select id="mStage">
+                <option value="Penyisihan">Penyisihan</option>
+                <option value="16 Besar">16 Besar</option>
+                <option value="8 Besar">8 Besar</option>
+                <option value="Semifinal">Semifinal</option>
+                <option value="Perebutan Juara 3">Perebutan Juara 3</option>
+                <option value="Grand Final">Grand Final</option>
+              </select>
+            </div>
+            <div>
+              <label>Format Match</label>
+              <select id="mFormat">
+                <option value="BO1">BO1 (Best of 1)</option>
+                <option value="BO3">BO3 (Best of 3)</option>
+                <option value="BO5">BO5 (Best of 5)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div>
+              <label>Tim A (Blue Side) *</label>
+              <select id="mTeamA" required></select>
+            </div>
+            <div>
+              <label>Tim B (Red Side) *</label>
+              <select id="mTeamB" required></select>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div>
+              <label>Jadwal Pertandingan</label>
+              <input id="mSchedule" placeholder="Contoh: Sabtu, 20:00 WIB · Match 1">
+            </div>
+            <div>
+              <label>Status / Pemenang</label>
+              <select id="mWinner">
+                <option value="PENDING">Belum Main</option>
+                <option value="A">Tim A Menang</option>
+                <option value="B">Tim B Menang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div>
+              <label>Skor Tim A</label>
+              <input type="number" id="mScoreA" min="0" max="10" value="0">
+            </div>
+            <div>
+              <label>Skor Tim B</label>
+              <input type="number" id="mScoreB" min="0" max="10" value="0">
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+            <button type="submit" id="saveMatchSubmitBtn" class="btn-sm gold">Simpan Pertandingan</button>
+            <button type="button" id="cancelEditMatchBtn" class="btn-sm hidden" onclick="resetMatchForm()">Batal Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+          <h2 style="margin:0">📋 Daftar Match &amp; Hasil</h2>
+          <button type="button" class="btn-sm gold" onclick="copyMatchesToWa()">Salin Jadwal &amp; Hasil ke WA</button>
+        </div>
+        <div id="adminMatchesList"></div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Rekap Menang / Kalah Tim</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tim</th>
+                <th>Main</th>
+                <th>Menang (W)</th>
+                <th>Kalah (L)</th>
+                <th>Selisih Game</th>
+              </tr>
+            </thead>
+            <tbody id="winLossBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: JUARA 1–4 -->
+    <div id="tab-winners" class="tab-panel hidden">
+      <div class="card">
+        <h2>💰 Pengaturan Hadiah (Juara 1–4)</h2>
+        <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:10px">
+          <div>
+            <label>Juara 1 (Rp)</label>
+            <input type="number" id="prize1" min="0" step="1000">
+          </div>
+          <div>
+            <label>Juara 2 (Rp)</label>
+            <input type="number" id="prize2" min="0" step="1000">
+          </div>
+          <div>
+            <label>Juara 3 (Rp)</label>
+            <input type="number" id="prize3" min="0" step="1000">
+          </div>
+          <div>
+            <label>Juara 4 (Rp)</label>
+            <input type="number" id="prize4" min="0" step="1000">
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px">
+          <span id="prizeSumLabel" style="font-size:13px;color:var(--gold);font-weight:800">Total Podium: Rp80.000</span>
+          <button type="button" class="btn-sm gold" onclick="savePrizes()">Simpan Nominal Hadiah</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+          <h2 style="margin:0">👑 Penetapan Pemenang &amp; MVP Final</h2>
+          <button type="button" class="btn-sm blue" onclick="autoFillWinnersFromBracket()">Ambil Otomatis dari Bagan</button>
+        </div>
+        <p class="hint" style="margin-top:0">Otomatis mengambil pemenang &amp; runner-up dari babak <b>Grand Final</b> serta <b>Perebutan Juara 3</b>, atau pilih manual dari tim Lunas.</p>
+
+        <div class="grid">
+          <div>
+            <label>🥇 Juara 1</label>
+            <select id="win1Select"></select>
+          </div>
+          <div>
+            <label>🥈 Juara 2</label>
+            <select id="win2Select"></select>
+          </div>
+          <div>
+            <label>🥉 Juara 3</label>
+            <select id="win3Select"></select>
+          </div>
+          <div>
+            <label>🏅 Juara 4</label>
+            <select id="win4Select"></select>
+          </div>
+        </div>
+
+        <label for="mvpFinalInput">⭐ MVP Final (Opsional)</label>
+        <input id="mvpFinalInput" placeholder="Contoh: Lemon (Mythic Glory Esports)">
+
+        <button type="button" class="btn-sm gold" style="margin-top:14px" onclick="saveWinnersSelection()">Simpan Pemenang &amp; MVP</button>
+      </div>
+
+      <div class="card">
+        <h2>🏆 Podium Juara Turnamen</h2>
+        <div class="podium-grid" id="podiumGrid"></div>
+
+        <div id="mvpPreviewBox" class="hidden" style="background:#1c1917;border:1px solid #78350f;border-radius:14px;padding:14px;margin-bottom:14px"></div>
+
+        <h3>📢 Pengumuman Juara WhatsApp</h3>
+        <textarea id="winnerAnnouncement" readonly style="min-height:195px;font-size:12px"></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+          <button type="button" class="btn-sm gold" onclick="copyText(document.getElementById('winnerAnnouncement').value, 'Pengumuman juara disalin!')">Salin Pengumuman WA</button>
+          <a id="shareWinnerWaBtn" target="_blank" rel="noopener" class="btn-sm green">Kirim ke WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PENGATURAN -->
+    <div id="tab-settings" class="tab-panel hidden">
+      <div class="card">
+        <h2>⚙️ Pengaturan Informasi Turnamen</h2>
+        <form id="settingsForm">
+          <div class="grid">
+            <div>
+              <label>Nama Komunitas / Brand</label>
+              <input id="setBrand" required>
+            </div>
+            <div>
+              <label>Judul Turnamen</label>
+              <input id="setTitle" required>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label>Status Pendaftaran</label>
+              <select id="setIsOpen">
+                <option value="true">TERBUKA (Bisa Daftar)</option>
+                <option value="false">DITUTUP (Formulir Dikunci)</option>
+              </select>
+            </div>
+            <div>
+              <label>Nomor WhatsApp Admin (628...)</label>
+              <input id="setAdminWa" required>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label>Mode Pertandingan</label>
+              <input id="setMode" required>
+            </div>
+            <div>
+              <label>Teks Total Hadiah</label>
+              <input id="setPrizeText" required>
+            </div>
+          </div>
+          <label>Biaya Pendaftaran</label>
+          <input id="setFeeText" required>
+
+          <label>Peraturan &amp; Informasi (1 baris = 1 poin)</label>
+          <textarea id="setRules" style="min-height:130px"></textarea>
+
+          <button type="submit" class="btn">SIMPAN PENGATURAN</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>🔐 Ganti Password Admin</h2>
+        <form id="changePassForm">
+          <div class="grid">
+            <div>
+              <label>Password Baru (min. 6 karakter)</label>
+              <input type="password" id="newPass1" required minlength="6">
+            </div>
+            <div>
+              <label>Konfirmasi Password Baru</label>
+              <input type="password" id="newPass2" required minlength="6">
+            </div>
+          </div>
+          <button type="submit" class="btn-sm gold" style="margin-top:12px">Perbarui Password Admin</button>
+        </form>
+      </div>
+
+      <div class="card" style="border-color:#782834">
+        <h2 style="color:#fca5a5">⚠️ Reset Data Turnamen</h2>
+        <p class="hint" style="margin-top:0">Gunakan saat ingin memulai musim atau turnamen baru (password admin dan pengaturan tetap tersimpan).</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn-sm red" onclick="resetMatchesOnly()">Reset Semua Skor &amp; Jadwal Match</button>
+          <button type="button" class="btn-sm red" onclick="resetAllData()">Reset Semua Tim, Match &amp; Juara</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = "mlbb_tournament_data_v1";
+    const SESSION_KEY = "mlbb_admin_unlocked";
+    let lastWaMessage = "";
+
+    const defaultState = {
+      settings: {
+        brand: "⚔️ MLBB COMMUNITY",
+        title: "MLBB TOURNAMENT",
+        isOpen: true,
+        mode: "5v5 Draft Pick · 5 Pemain (+1 Cadangan)",
+        prizeText: "Rp80.000",
+        feeText: "Berbayar",
+        adminWa: "6285363319408",
+        rules: [
+          "Mode pertandingan: Custom Draft Pick 5v5.",
+          "Roster tim: 5 pemain inti + maksimal 1 pemain cadangan.",
+          "Skin On, All Tier bebas berpartisipasi.",
+          "Dilarang keras menggunakan cheat, program ilegal, bug abuse, maupun joki di luar roster terdaftar.",
+          "Pembagian total hadiah Rp80.000 — Juara 1: Rp40.000, Juara 2: Rp20.000, Juara 3: Rp10.000, Juara 4: Rp10.000."
+        ],
+        prizes: { p1: 40000, p2: 20000, p3: 10000, p4: 10000 }
+      },
+      security: {
+        passwordHash: null
+      },
+      teams: [],
+      matches: [],
+      winners: {
+        w1: "",
+        w2: "",
+        w3: "",
+        w4: "",
+        mvp: ""
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          settings: {
+            ...defaultState.settings,
+            ...(parsed.settings || {}),
+            prizes: { ...defaultState.settings.prizes, ...((parsed.settings && parsed.settings.prizes) || {}) }
+          },
+          security: { ...defaultState.security, ...(parsed.security || {}) },
+          teams: Array.isArray(parsed.teams) ? parsed.teams : [],
+          matches: Array.isArray(parsed.matches) ? parsed.matches : [],
+          winners: { ...defaultState.winners, ...(parsed.winners || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatRp(num) {
+      return "Rp" + (Number(num) || 0).toLocaleString("id-ID");
+    }
+
+    function cleanWa(num) {
+      let d = String(num || "").replace(/\D/g, "");
+      if (d.startsWith("0")) d = "62" + d.slice(1);
+      return d;
+    }
+
+    function hashSecret(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function copyText(text, successMsg = "Berhasil disalin!") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Gagal menyalin otomatis.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyShareLink(isAdmin) {
+      const base = window.location.href.split("#")[0].split("?")[0];
+      const url = isAdmin ? base + "?admin" : base;
+      copyText(url, isAdmin ? "Link Admin (?admin) disalin!" : "Link Pendaftaran Player disalin!");
+    }
+
+    function getTeamName(teamId) {
+      const found = state.teams.find(t => t.id === teamId);
+      return found ? found.team : "(Tim Dihapus)";
+    }
+
+    /* ================= RENDER HALAMAN PLAYER ================= */
+    function renderPlayerPage() {
+      const s = state.settings;
+      document.getElementById("brandTrigger").textContent = s.brand;
+      const parts = s.title.trim().split(/\s+/);
+      document.getElementById("heroTitle").innerHTML = parts.length > 1
+        ? esc(parts[0]) + "<br>" + esc(parts.slice(1).join(" "))
+        : esc(s.title);
+
+      document.getElementById("statMode").textContent = s.mode;
+      document.getElementById("statPrize").textContent = s.prizeText;
+      document.getElementById("statFee").textContent = s.feeText;
+
+      const pill = document.getElementById("statusPill");
+      const form = document.getElementById("regForm");
+      const closed = document.getElementById("closedNotice");
+      if (s.isOpen) {
+        pill.textContent = "● PENDAFTARAN TERBUKA";
+        pill.classList.remove("closed");
+        form.classList.remove("hidden");
+        closed.classList.add("hidden");
+      } else {
+        pill.textContent = "● PENDAFTARAN DITUTUP";
+        pill.classList.add("closed");
+        form.classList.add("hidden");
+        closed.classList.remove("hidden");
+      }
+
+      // Render Jadwal & Hasil Publik jika admin sudah menambah match
+      const pubMatchSec = document.getElementById("publicMatchesSection");
+      const pubMatchList = document.getElementById("publicMatchesList");
+      if (state.matches.length > 0) {
+        pubMatchSec.classList.remove("hidden");
+        pubMatchList.innerHTML = state.matches.map(m => {
+          const nameA = getTeamName(m.teamA);
+          const nameB = getTeamName(m.teamB);
+          const statusLabel = m.winner === "A"
+            ? `Pemenang: ${esc(nameA)}`
+            : m.winner === "B"
+              ? `Pemenang: ${esc(nameB)}`
+              : "Belum Main";
+          return `
+            <div class="match-card">
+              <div class="match-meta">
+                <span><span class="stage-pill">${esc(m.stage)}</span> · <b>${esc(m.format)}</b></span>
+                <span>${esc(m.schedule || "Jadwal menyusul")}</span>
+              </div>
+              <div class="vs-row">
+                <div class="team-box ${m.winner === "A" ? "winner" : ""}">${esc(nameA)}</div>
+                <div class="score-pill">${Number(m.scoreA) || 0} : ${Number(m.scoreB) || 0}</div>
+                <div class="team-box ${m.winner === "B" ? "winner" : ""}">${esc(nameB)}</div>
+              </div>
+              <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:8px;font-weight:700">${statusLabel}</div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        pubMatchSec.classList.add("hidden");
+      }
+
+      const ul = document.getElementById("rulesList");
+      ul.innerHTML = s.rules.map(r => `<li>${esc(r)}</li>`).join("");
+    }
+
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (!state.settings.isOpen) return;
+
+      const v = id => document.getElementById(id).value.trim();
+      const newTeam = {
+        id: "tm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        team: v("team"),
+        captain: v("captain"),
+        wa: v("wa"),
+        p1: v("p1"),
+        p2: v("p2"),
+        p3: v("p3"),
+        p4: v("p4"),
+        p5: v("p5"),
+        p6: v("p6"),
+        status: "Pending",
+        createdAt: new Date().toISOString()
+      };
+
+      state.teams.unshift(newTeam);
+      saveState();
+
+      lastWaMessage = [
+        `Halo Admin ${state.settings.title}! Saya ingin mendaftarkan tim.`,
+        "",
+        "Nama Tim: " + newTeam.team,
+        "Nama Kapten: " + newTeam.captain,
+        "WhatsApp Kapten: " + newTeam.wa,
+        "",
+        "Pemain 1 (Kapten): " + newTeam.p1,
+        "Pemain 2: " + newTeam.p2,
+        "Pemain 3: " + newTeam.p3,
+        "Pemain 4: " + newTeam.p4,
+        "Pemain 5: " + newTeam.p5,
+        "Pemain 6 (Cadangan): " + (newTeam.p6 || "-"),
+        "",
+        "Mohon info biaya pendaftaran dan langkah selanjutnya. Terima kasih!"
+      ].join("\n");
+
+      const waUrl = "https://wa.me/" + cleanWa(state.settings.adminWa) + "?text=" + encodeURIComponent(lastWaMessage);
+      document.getElementById("reopenWaBtn").href = waUrl;
+      document.getElementById("regSuccess").classList.remove("hidden");
+      this.reset();
+      window.open(waUrl, "_blank");
+    });
+
+    document.getElementById("copyWaMsgBtn").addEventListener("click", () => {
+      if (lastWaMessage) copyText(lastWaMessage, "Pesan pendaftaran disalin!");
+    });
+
+    /* ================= PEMICU RAHASIA ADMIN ================= */
+    (function initSecretTriggers() {
+      const trigger = document.getElementById("brandTrigger");
+      let tapCount = 0;
+      let tapTimer = null;
+      let pressTimer = null;
+
+      trigger.addEventListener("click", () => {
+        tapCount++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { tapCount = 0; }, 5000);
+        if (tapCount >= 5) {
+          tapCount = 0;
+          openAdminGate();
+        }
+      });
+
+      const startPress = () => {
+        clearTimeout(pressTimer);
+        pressTimer = setTimeout(() => openAdminGate(), 1500);
+      };
+      const cancelPress = () => clearTimeout(pressTimer);
+
+      trigger.addEventListener("mousedown", startPress);
+      trigger.addEventListener("touchstart", startPress, { passive: true });
+      trigger.addEventListener("mouseup", cancelPress);
+      trigger.addEventListener("mouseleave", cancelPress);
+      trigger.addEventListener("touchend", cancelPress);
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.altKey && e.key.toLowerCase() === "a") || ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a")) {
+          e.preventDefault();
+          openAdminGate();
+        }
+      });
+
+      const checkUrlGate = () => {
+        const h = window.location.hash.toLowerCase();
+        const q = window.location.search.toLowerCase();
+        if (h.includes("admin") || q.includes("admin")) {
+          openAdminGate();
+        }
+      };
+      window.addEventListener("hashchange", checkUrlGate);
+      checkUrlGate();
+    })();
+
+    function openAdminGate() {
+      if (sessionStorage.getItem(SESSION_KEY) === "1" && state.security.passwordHash) {
+        enterAdminDashboard();
+        return;
+      }
+
+      const modal = document.getElementById("authModal");
+      const title = document.getElementById("authTitle");
+      const desc = document.getElementById("authDesc");
+      const confirmGroup = document.getElementById("confirmPassGroup");
+      const confirmInput = document.getElementById("adminPassConfirm");
+      const btn = document.getElementById("authSubmitBtn");
+
+      document.getElementById("authForm").reset();
+
+      if (!state.security.passwordHash) {
+        title.textContent = "Buat Password Admin";
+        desc.textContent = "Akses pertama kali terdeteksi. Buat password khusus panitia (minimal 6 karakter) untuk mengunci dashboard admin.";
+        confirmGroup.classList.remove("hidden");
+        confirmInput.required = true;
+        btn.textContent = "AKTIFKAN & MASUK";
+      } else {
+        title.textContent = "Verifikasi Admin";
+        desc.textContent = "Masukkan password panitia untuk membuka pengelola tim, match, dan podium juara.";
+        confirmGroup.classList.add("hidden");
+        confirmInput.required = false;
+        btn.textContent = "BUKA DASHBOARD";
+      }
+
+      modal.classList.remove("hidden");
+      setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
+    }
+
+    document.getElementById("closeAuthBtn").addEventListener("click", () => {
+      document.getElementById("authModal").classList.add("hidden");
+      if (window.location.hash.toLowerCase().includes("admin") || window.location.search.toLowerCase().includes("admin")) {
+        history.replaceState(null, "", window.location.pathname);
+      }
+    });
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById("adminPassInput").value;
+      const p2 = document.getElementById("adminPassConfirm").value;
+
+      if (!state.security.passwordHash) {
+        if (p1.length < 6) return showToast("Password minimal 6 karakter!");
+        if (p1 !== p2) return showToast("Konfirmasi password tidak cocok!");
+        state.security.passwordHash = hashSecret(p1);
+        saveState();
+        sessionStorage.setItem(SESSION_KEY, "1");
+        document.getElementById("authModal").classList.add("hidden");
+        showToast("Password admin berhasil dibuat!");
+        enterAdminDashboard();
+      } else {
+        if (hashSecret(p1) !== state.security.passwordHash) {
+          return showToast("Password admin salah!");
+        }
+        sessionStorage.setItem(SESSION_KEY, "1");
+        document.getElementById("authModal").classList.add("hidden");
+        enterAdminDashboard();
+      }
+    });
+
+    function enterAdminDashboard() {
+      document.getElementById("playerView").classList.add("hidden");
+      document.getElementById("adminView").classList.remove("hidden");
+      renderAllAdmin();
+    }
+
+    function switchToPlayer() {
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("playerView").classList.remove("hidden");
+      if (window.location.hash.toLowerCase().includes("admin") || window.location.search.toLowerCase().includes("admin")) {
+        history.replaceState(null, "", window.location.pathname);
+      }
+      renderPlayerPage();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(SESSION_KEY);
+      switchToPlayer();
+      showToast("Panel admin dikunci.");
+    }
+
+    /* ================= TABS ADMIN ================= */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+        renderAllAdmin();
+      });
+    });
+
+    function renderAllAdmin() {
+      renderTeamList();
+      renderMatchTab();
+      renderWinnersTab();
+      renderSettingsForm();
+    }
+
+    /* ================= TAB 1: PENGELOLA TIM ================= */
+    function renderTeamList() {
+      const total = state.teams.length;
+      const lunas = state.teams.filter(t => t.status === "Lunas").length;
+      const pending = state.teams.filter(t => t.status === "Pending").length;
+      const dq = state.teams.filter(t => t.status === "DQ").length;
+
+      document.getElementById("teamKpis").innerHTML = `
+        <div class="kpi"><span>TOTAL DAFTAR</span><strong>${total}</strong></div>
+        <div class="kpi"><span>LUNAS (SIAP MAIN)</span><strong style="color:var(--green)">${lunas}</strong></div>
+        <div class="kpi"><span>PENDING</span><strong style="color:var(--gold)">${pending}</strong></div>
+        <div class="kpi"><span>DISKUALIFIKASI</span><strong style="color:var(--red)">${dq}</strong></div>
+      `;
+
+      const q = document.getElementById("searchTeam").value.toLowerCase().trim();
+      const f = document.getElementById("filterStatus").value;
+
+      const filtered = state.teams.filter(t => {
+        if (f !== "ALL" && t.status !== f) return false;
+        if (!q) return true;
+        return [t.team, t.captain, t.wa, t.p1, t.p2, t.p3, t.p4, t.p5, t.p6].join(" ").toLowerCase().includes(q);
+      });
+
+      const box = document.getElementById("teamListContainer");
+      if (!filtered.length) {
+        box.innerHTML = `<p class="hint" style="text-align:center;padding:18px 0">Belum ada data tim yang sesuai filter.</p>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map((t, idx) => {
+        const waLink = "https://wa.me/" + cleanWa(t.wa) + "?text=" + encodeURIComponent(`Halo Kapten ${t.captain} (${t.team}), info dari Panitia ${state.settings.title}: `);
+        return `
+          <div class="squad-item">
+            <div class="squad-head">
+              <div>
+                <strong style="font-size:15px">#${idx + 1} · ${esc(t.team)}</strong>
+                <div style="font-size:12px;color:var(--muted)">Kapten: ${esc(t.captain)} · ${esc(t.wa)}</div>
+              </div>
+              <span class="badge ${esc(t.status)}">${esc(t.status)}</span>
+            </div>
+            <div class="roster">
+              <div>1. ${esc(t.p1)}</div>
+              <div>2. ${esc(t.p2)}</div>
+              <div>3. ${esc(t.p3)}</div>
+              <div>4. ${esc(t.p4)}</div>
+              <div>5. ${esc(t.p5)}</div>
+              <div>6 (Cadangan). ${esc(t.p6 || "-")}</div>
+            </div>
+            <div class="squad-btns">
+              <button type="button" class="btn-sm green" onclick="setTeamStatus('${t.id}','Lunas')">Set Lunas</button>
+              <button type="button" class="btn-sm" onclick="setTeamStatus('${t.id}','Pending')">Pending</button>
+              <button type="button" class="btn-sm red" onclick="setTeamStatus('${t.id}','DQ')">DQ</button>
+              <a href="${waLink}" target="_blank" rel="noopener" class="btn-sm blue">WA Kapten</a>
+              <button type="button" class="btn-sm" onclick="openTeamForm('${t.id}')">Edit</button>
+              <button type="button" class="btn-sm red" onclick="deleteTeam('${t.id}')">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setTeamStatus(id, status) {
+      const tm = state.teams.find(t => t.id === id);
+      if (!tm) return;
+      tm.status = status;
+      saveState();
+      renderAllAdmin();
+      showToast(`Status ${tm.team} diubah ke ${status}`);
+    }
+
+    function deleteTeam(id) {
+      if (!confirm("Hapus tim ini secara permanen?")) return;
+      state.teams = state.teams.filter(t => t.id !== id);
+      state.matches = state.matches.filter(m => m.teamA !== id && m.teamB !== id);
+      if (state.winners.w1 === id) state.winners.w1 = "";
+      if (state.winners.w2 === id) state.winners.w2 = "";
+      if (state.winners.w3 === id) state.winners.w3 = "";
+      if (state.winners.w4 === id) state.winners.w4 = "";
+      saveState();
+      renderAllAdmin();
+      showToast("Tim dihapus.");
+    }
+
+    function openTeamForm(id = "") {
+      const box = document.getElementById("teamEditorBox");
+      document.getElementById("adminTeamForm").reset();
+      document.getElementById("editTeamId").value = id;
+
+      if (id) {
+        const tm = state.teams.find(t => t.id === id);
+        if (!tm) return;
+        document.getElementById("teamEditorTitle").textContent = "Edit Data Tim";
+        document.getElementById("edTeam").value = tm.team;
+        document.getElementById("edStatus").value = tm.status;
+        document.getElementById("edCaptain").value = tm.captain;
+        document.getElementById("edWa").value = tm.wa;
+        document.getElementById("edP1").value = tm.p1;
+        document.getElementById("edP2").value = tm.p2;
+        document.getElementById("edP3").value = tm.p3;
+        document.getElementById("edP4").value = tm.p4;
+        document.getElementById("edP5").value = tm.p5;
+        document.getElementById("edP6").value = tm.p6 || "";
+      } else {
+        document.getElementById("teamEditorTitle").textContent = "Tambah Tim Manual";
+        document.getElementById("edStatus").value = "Lunas";
+      }
+      box.classList.remove("hidden");
+    }
+
+    function closeTeamForm() {
+      document.getElementById("teamEditorBox").classList.add("hidden");
+    }
+
+    document.getElementById("adminTeamForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editTeamId").value;
+      const payload = {
+        team: document.getElementById("edTeam").value.trim(),
+        status: document.getElementById("edStatus").value,
+        captain: document.getElementById("edCaptain").value.trim(),
+        wa: document.getElementById("edWa").value.trim(),
+        p1: document.getElementById("edP1").value.trim(),
+        p2: document.getElementById("edP2").value.trim(),
+        p3: document.getElementById("edP3").value.trim(),
+        p4: document.getElementById("edP4").value.trim(),
+        p5: document.getElementById("edP5").value.trim(),
+        p6: document.getElementById("edP6").value.trim()
+      };
+
+      if (id) {
+        const idx = state.teams.findIndex(t => t.id === id);
+        if (idx !== -1) state.teams[idx] = { ...state.teams[idx], ...payload };
+        showToast("Data tim diperbarui!");
+      } else {
+        state.teams.unshift({
+          id: "tm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          ...payload,
+          createdAt: new Date().toISOString()
+        });
+        showToast("Tim baru ditambahkan!");
+      }
+
+      saveState();
+      closeTeamForm();
+      renderAllAdmin();
+    });
+
+    /* ================= TAB 2: MATCH & BAGAN ================= */
+    function renderMatchTab() {
+      const lunasTeams = state.teams.filter(t => t.status === "Lunas");
+      const selA = document.getElementById("mTeamA");
+      const selB = document.getElementById("mTeamB");
+      const curA = selA.value;
+      const curB = selB.value;
+
+      const opts = `<option value="">-- Pilih Tim Lunas --</option>` +
+        lunasTeams.map(t => `<option value="${t.id}">${esc(t.team)}</option>`).join("");
+
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      if (curA) selA.value = curA;
+      if (curB) selB.value = curB;
+
+      const listBox = document.getElementById("adminMatchesList");
+      if (!state.matches.length) {
+        listBox.innerHTML = `<p class="hint" style="text-align:center;padding:16px 0">Belum ada pertandingan yang dijadwalkan.</p>`;
+      } else {
+        listBox.innerHTML = state.matches.map(m => {
+          const nameA = getTeamName(m.teamA);
+          const nameB = getTeamName(m.teamB);
+          return `
+            <div class="match-card">
+              <div class="match-meta">
+                <span><span class="stage-pill">${esc(m.stage)}</span> · <b>${esc(m.format)}</b></span>
+                <span>${esc(m.schedule || "Tanpa jadwal")}</span>
+              </div>
+              <div class="vs-row">
+                <div class="team-box ${m.winner === "A" ? "winner" : ""}">${esc(nameA)}</div>
+                <div class="score-pill">${Number(m.scoreA) || 0} : ${Number(m.scoreB) || 0}</div>
+                <div class="team-box ${m.winner === "B" ? "winner" : ""}">${esc(nameB)}</div>
+              </div>
+              <div class="squad-btns" style="margin-top:12px">
+                <button type="button" class="btn-sm green" onclick="quickSetMatchWinner('${m.id}','A')">${esc(nameA)} Menang</button>
+                <button type="button" class="btn-sm green" onclick="quickSetMatchWinner('${m.id}','B')">${esc(nameB)} Menang</button>
+                <button type="button" class="btn-sm" onclick="quickSetMatchWinner('${m.id}','PENDING')">Reset Hasil</button>
+                <button type="button" class="btn-sm blue" onclick="editMatch('${m.id}')">Edit Match</button>
+                <button type="button" class="btn-sm red" onclick="deleteMatch('${m.id}')">Hapus</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Hitung Rekap Menang / Kalah Tim
+      const statsMap = {};
+      lunasTeams.forEach(t => {
+        statsMap[t.id] = { id: t.id, team: t.team, played: 0, win: 0, lose: 0, gameDiff: 0 };
+      });
+
+      state.matches.forEach(m => {
+        if (m.winner !== "A" && m.winner !== "B") return;
+        const sA = Number(m.scoreA) || 0;
+        const sB = Number(m.scoreB) || 0;
+        if (statsMap[m.teamA]) {
+          statsMap[m.teamA].played++;
+          statsMap[m.teamA].gameDiff += (sA - sB);
+          if (m.winner === "A") statsMap[m.teamA].win++;
+          else statsMap[m.teamA].lose++;
+        }
+        if (statsMap[m.teamB]) {
+          statsMap[m.teamB].played++;
+          statsMap[m.teamB].gameDiff += (sB - sA);
+          if (m.winner === "B") statsMap[m.teamB].win++;
+          else statsMap[m.teamB].lose++;
+        }
+      });
+
+      const standings = Object.values(statsMap).sort((a, b) => b.win - a.win || b.gameDiff - a.gameDiff || a.lose - b.lose);
+      const tbody = document.getElementById("winLossBody");
+      if (!standings.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted)">Belum ada tim berstatus Lunas.</td></tr>`;
+      } else {
+        tbody.innerHTML = standings.map(s => `
+          <tr>
+            <td><strong>${esc(s.team)}</strong></td>
+            <td>${s.played}</td>
+            <td style="color:var(--green);font-weight:800">${s.win}</td>
+            <td style="color:var(--red);font-weight:800">${s.lose}</td>
+            <td>${s.gameDiff > 0 ? "+" + s.gameDiff : s.gameDiff}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    document.getElementById("matchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const teamA = document.getElementById("mTeamA").value;
+      const teamB = document.getElementById("mTeamB").value;
+      if (!teamA || !teamB) return showToast("Pilih Tim A dan Tim B terlebih dahulu!");
+      if (teamA === teamB) return showToast("Tim A dan Tim B tidak boleh sama!");
+
+      const editId = document.getElementById("editMatchId").value;
+      const payload = {
+        stage: document.getElementById("mStage").value,
+        format: document.getElementById("mFormat").value,
+        teamA,
+        teamB,
+        schedule: document.getElementById("mSchedule").value.trim(),
+        winner: document.getElementById("mWinner").value,
+        scoreA: Math.max(0, Number(document.getElementById("mScoreA").value) || 0),
+        scoreB: Math.max(0, Number(document.getElementById("mScoreB").value) || 0)
+      };
+
+      if (editId) {
+        const idx = state.matches.findIndex(m => m.id === editId);
+        if (idx !== -1) state.matches[idx] = { ...state.matches[idx], ...payload };
+        showToast("Pertandingan diperbarui!");
+      } else {
+        state.matches.push({
+          id: "mt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          ...payload
+        });
+        showToast("Jadwal pertandingan ditambahkan!");
+      }
+
+      saveState();
+      resetMatchForm();
+      renderAllAdmin();
+    });
+
+    function editMatch(id) {
+      const m = state.matches.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById("matchFormTitle").textContent = "✏️ Edit Pertandingan";
+      document.getElementById("editMatchId").value = m.id;
+      document.getElementById("mStage").value = m.stage;
+      document.getElementById("mFormat").value = m.format;
+      document.getElementById("mTeamA").value = m.teamA;
+      document.getElementById("mTeamB").value = m.teamB;
+      document.getElementById("mSchedule").value = m.schedule || "";
+      document.getElementById("mWinner").value = m.winner || "PENDING";
+      document.getElementById("mScoreA").value = Number(m.scoreA) || 0;
+      document.getElementById("mScoreB").value = Number(m.scoreB) || 0;
+      document.getElementById("saveMatchSubmitBtn").textContent = "Perbarui Pertandingan";
+      document.getElementById("cancelEditMatchBtn").classList.remove("hidden");
+      document.getElementById("matchForm").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetMatchForm() {
+      document.getElementById("matchForm").reset();
+      document.getElementById("matchFormTitle").textContent = "⚔️ Tambah Jadwal Pertandingan 1v1";
+      document.getElementById("editMatchId").value = "";
+      document.getElementById("saveMatchSubmitBtn").textContent = "Simpan Pertandingan";
+      document.getElementById("cancelEditMatchBtn").classList.add("hidden");
+    }
+
+    function quickSetMatchWinner(id, side) {
+      const m = state.matches.find(x => x.id === id);
+      if (!m) return;
+      m.winner = side;
+      if (side === "A" && Number(m.scoreA) <= Number(m.scoreB)) m.scoreA = (Number(m.scoreB) || 0) + 1;
+      if (side === "B" && Number(m.scoreB) <= Number(m.scoreA)) m.scoreB = (Number(m.scoreA) || 0) + 1;
+      if (side === "PENDING") {
+        m.scoreA = 0;
+        m.scoreB = 0;
+      }
+      saveState();
+      renderAllAdmin();
+      showToast("Hasil match diperbarui!");
+    }
+
+    function deleteMatch(id) {
+      if (!confirm("Hapus jadwal pertandingan ini?")) return;
+      state.matches = state.matches.filter(m => m.id !== id);
+      saveState();
+      renderAllAdmin();
+      showToast("Pertandingan dihapus.");
+    }
+
+    function copyMatchesToWa() {
+      if (!state.matches.length) return showToast("Belum ada jadwal pertandingan!");
+      const lines = [
+        `⚔️ *JADWAL & HASIL ${state.settings.title.toUpperCase()}* ⚔️`,
+        ""
+      ];
+      state.matches.forEach((m, i) => {
+        const nameA = getTeamName(m.teamA);
+        const nameB = getTeamName(m.teamB);
+        const res = m.winner === "A"
+          ? `✅ Pemenang: *${nameA}*`
+          : m.winner === "B"
+            ? `✅ Pemenang: *${nameB}*`
+            : `⏳ Belum Main`;
+        lines.push(`${i + 1}. *[${m.stage} - ${m.format}]* ${m.schedule ? "(" + m.schedule + ")" : ""}`);
+        lines.push(`   *${nameA}* [${m.scoreA} : ${m.scoreB}] *${nameB}*`);
+        lines.push(`   ${res}`);
+        lines.push("");
+      });
+      copyText(lines.join("\n").trim(), "Jadwal & hasil match disalin!");
+    }
+
+    /* ================= TAB 3: JUARA 1–4 ================= */
+    function renderWinnersTab() {
+      const p = state.settings.prizes;
+      document.getElementById("prize1").value = p.p1;
+      document.getElementById("prize2").value = p.p2;
+      document.getElementById("prize3").value = p.p3;
+      document.getElementById("prize4").value = p.p4;
+      updatePrizeSumLabel();
+
+      const lunasTeams = state.teams.filter(t => t.status === "Lunas");
+      const teamOpts = `<option value="">-- Belum Ditentukan --</option>` +
+        lunasTeams.map(t => `<option value="${t.id}">${esc(t.team)}</option>`).join("");
+
+      ["win1Select", "win2Select", "win3Select", "win4Select"].forEach((selId, idx) => {
+        const el = document.getElementById(selId);
+        el.innerHTML = teamOpts;
+        el.value = state.winners["w" + (idx + 1)] || "";
+      });
+      document.getElementById("mvpFinalInput").value = state.winners.mvp || "";
+
+      const podiumMeta = [
+        { key: "w1", title: "🥇 JUARA 1", prize: p.p1, cls: "p1" },
+        { key: "w2", title: "🥈 JUARA 2", prize: p.p2, cls: "p2" },
+        { key: "w3", title: "🥉 JUARA 3", prize: p.p3, cls: "p3" },
+        { key: "w4", title: "🏅 JUARA 4", prize: p.p4, cls: "p4" }
+      ];
+
+      document.getElementById("podiumGrid").innerHTML = podiumMeta.map(meta => {
+        const tid = state.winners[meta.key];
+        const tm = state.teams.find(t => t.id === tid);
+        return `
+          <div class="podium-card ${meta.cls}">
+            <div style="font-size:12px;font-weight:900;color:var(--muted)">${meta.title}</div>
+            <div style="font-size:18px;font-weight:900;margin-top:4px">${tm ? esc(tm.team) : "Belum Ditentukan"}</div>
+            <div style="font-size:12px;color:#cbd5e1;margin-top:2px">
+              ${tm ? `Kapten: ${esc(tm.captain)}` : "Pilih pemenang di atas"}
+            </div>
+            <div class="prize-tag">${formatRp(meta.prize)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const mvpBox = document.getElementById("mvpPreviewBox");
+      if (state.winners.mvp) {
+        mvpBox.classList.remove("hidden");
+        mvpBox.innerHTML = `⭐ <b>MVP FINAL:</b> ${esc(state.winners.mvp)}`;
+      } else {
+        mvpBox.classList.add("hidden");
+      }
+
+      const w1Name = state.winners.w1 ? getTeamName(state.winners.w1) : "-";
+      const w2Name = state.winners.w2 ? getTeamName(state.winners.w2) : "-";
+      const w3Name = state.winners.w3 ? getTeamName(state.winners.w3) : "-";
+      const w4Name = state.winners.w4 ? getTeamName(state.winners.w4) : "-";
+
+      const announcement = [
+        `🏆 *HASIL RESMI ${state.settings.title.toUpperCase()}* 🏆`,
+        "",
+        `🥇 *Juara 1:* ${w1Name} — *${formatRp(p.p1)}*`,
+        `🥈 *Juara 2:* ${w2Name} — *${formatRp(p.p2)}*`,
+        `🥉 *Juara 3:* ${w3Name} — *${formatRp(p.p3)}*`,
+        `🏅 *Juara 4:* ${w4Name} — *${formatRp(p.p4)}*`,
+        state.winners.mvp ? `⭐ *MVP Final:* ${state.winners.mvp}` : "",
+        "",
+        "Selamat kepada para pemenang! Silakan kapten tim konfirmasi ke admin untuk proses pencairan hadiah. Terima kasih untuk semua tim yang sudah bermain sportif di Land of Dawn!"
+      ].filter(Boolean).join("\n");
+
+      document.getElementById("winnerAnnouncement").value = announcement;
+      document.getElementById("shareWinnerWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(announcement);
+    }
+
+    function updatePrizeSumLabel() {
+      const sum =
+        (Number(document.getElementById("prize1").value) || 0) +
+        (Number(document.getElementById("prize2").value) || 0) +
+        (Number(document.getElementById("prize3").value) || 0) +
+        (Number(document.getElementById("prize4").value) || 0);
+      document.getElementById("prizeSumLabel").textContent = "Total Podium: " + formatRp(sum);
+    }
+
+    ["prize1", "prize2", "prize3", "prize4"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updatePrizeSumLabel);
+    });
+
+    function savePrizes() {
+      state.settings.prizes = {
+        p1: Math.max(0, Number(document.getElementById("prize1").value) || 0),
+        p2: Math.max(0, Number(document.getElementById("prize2").value) || 0),
+        p3: Math.max(0, Number(document.getElementById("prize3").value) || 0),
+        p4: Math.max(0, Number(document.getElementById("prize4").value) || 0)
+      };
+      saveState();
+      renderWinnersTab();
+      showToast("Nominal hadiah juara 1–4 disimpan!");
+    }
+
+    function autoFillWinnersFromBracket() {
+      const gf = [...state.matches].reverse().find(m => m.stage === "Grand Final" && (m.winner === "A" || m.winner === "B"));
+      const thirdMatch = [...state.matches].reverse().find(m => m.stage === "Perebutan Juara 3" && (m.winner === "A" || m.winner === "B"));
+
+      if (!gf && !thirdMatch) {
+        return showToast("Belum ada hasil Grand Final atau Perebutan Juara 3 di tab Match!");
+      }
+
+      if (gf) {
+        state.winners.w1 = gf.winner === "A" ? gf.teamA : gf.teamB;
+        state.winners.w2 = gf.winner === "A" ? gf.teamB : gf.teamA;
+      }
+      if (thirdMatch) {
+        state.winners.w3 = thirdMatch.winner === "A" ? thirdMatch.teamA : thirdMatch.teamB;
+        state.winners.w4 = thirdMatch.winner === "A" ? thirdMatch.teamB : thirdMatch.teamA;
+      }
+      saveState();
+      renderWinnersTab();
+      showToast("Pemenang otomatis diambil dari hasil bagan!");
+    }
+
+    function saveWinnersSelection() {
+      state.winners.w1 = document.getElementById("win1Select").value;
+      state.winners.w2 = document.getElementById("win2Select").value;
+      state.winners.w3 = document.getElementById("win3Select").value;
+      state.winners.w4 = document.getElementById("win4Select").value;
+      state.winners.mvp = document.getElementById("mvpFinalInput").value.trim();
+      saveState();
+      renderWinnersTab();
+      showToast("Pemenang Juara 1–4 & MVP Final disimpan!");
+    }
+
+    /* ================= TAB 4: PENGATURAN ================= */
+    function renderSettingsForm() {
+      const s = state.settings;
+      document.getElementById("setBrand").value = s.brand;
+      document.getElementById("setTitle").value = s.title;
+      document.getElementById("setIsOpen").value = String(s.isOpen);
+      document.getElementById("setAdminWa").value = s.adminWa;
+      document.getElementById("setMode").value = s.mode;
+      document.getElementById("setPrizeText").value = s.prizeText;
+      document.getElementById("setFeeText").value = s.feeText;
+      document.getElementById("setRules").value = s.rules.join("\n");
+    }
+
+    document.getElementById("settingsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.settings.brand = document.getElementById("setBrand").value.trim() || "⚔️ MLBB COMMUNITY";
+      state.settings.title = document.getElementById("setTitle").value.trim() || "MLBB TOURNAMENT";
+      state.settings.isOpen = document.getElementById("setIsOpen").value === "true";
+      state.settings.adminWa = cleanWa(document.getElementById("setAdminWa").value.trim());
+      state.settings.mode = document.getElementById("setMode").value.trim();
+      state.settings.prizeText = document.getElementById("setPrizeText").value.trim();
+      state.settings.feeText = document.getElementById("setFeeText").value.trim();
+      state.settings.rules = document.getElementById("setRules").value
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      saveState();
+      renderPlayerPage();
+      showToast("Pengaturan turnamen diperbarui!");
+    });
+
+    document.getElementById("changePassForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById("newPass1").value;
+      const p2 = document.getElementById("newPass2").value;
+      if (p1.length < 6) return showToast("Password minimal 6 karakter!");
+      if (p1 !== p2) return showToast("Konfirmasi password tidak cocok!");
+      state.security.passwordHash = hashSecret(p1);
+      saveState();
+      e.target.reset();
+      showToast("Password admin berhasil diganti!");
+    });
+
+    function resetMatchesOnly() {
+      if (!confirm("Hapus semua jadwal & skor pertandingan? Data tim tetap aman.")) return;
+      state.matches = [];
+      state.winners = { w1: "", w2: "", w3: "", w4: "", mvp: "" };
+      saveState();
+      renderAllAdmin();
+      showToast("Semua jadwal & skor match direset.");
+    }
+
+    function resetAllData() {
+      if (!confirm("Hapus SEMUA data tim, pertandingan, dan pemenang juara?")) return;
+      state.teams = [];
+      state.matches = [];
+      state.winners = { w1: "", w2: "", w3: "", w4: "", mvp: "" };
+      saveState();
+      renderAllAdmin();
+      showToast("Semua data turnamen direset.");
+    }
+
+    renderPlayerPage();
+  </script>
+</body>
+</html>
